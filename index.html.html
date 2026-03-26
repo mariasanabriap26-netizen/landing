@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come Pan, Pizza y Pasta sin Inflamación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wheat:    #e8c97a;
+    --wheat-dk: #c4973a;
+    --green:    #5a8a5e;
+    --green-lt: #8ab88e;
+    --green-dk: #3a6140;
+    --cream:    #fdf8f0;
+    --sand:     #f4ede0;
+    --charcoal: #2a2a2a;
+    --gray:     #6b6461;
+    --white:    #ffffff;
+    --red-soft: #c0392b;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Nunito', sans-serif; background:var(--cream); color:var(--charcoal); overflow-x:hidden; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--green-dk) 0%, #2d5230 60%, #1e3a21 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 55% 70% at 85% 40%, rgba(232,201,122,0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 35% 50% at 5% 80%, rgba(90,138,94,0.25) 0%, transparent 60%);
+  }
+
+  /* Decorative circles */
+  .hero-deco {
+    position:absolute;
+    border-radius:50%;
+    opacity:0.07;
+    background: var(--wheat);
+  }
+  .hero-deco-1 { width:500px; height:500px; right:-120px; top:-120px; }
+  .hero-deco-2 { width:300px; height:300px; left:-80px; bottom:-60px; }
+  .hero-deco-3 { width:180px; height:180px; right:220px; bottom:80px; opacity:0.05; }
+
+  .hero-inner {
+    position:relative; z-index:2;
+    max-width:1140px; margin:0 auto;
+    padding:80px 40px;
+    display:grid;
+    grid-template-columns:1fr 380px;
+    gap:70px;
+    align-items:center;
+  }
+
+  /* pill badge */
+  .pill {
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(232,201,122,0.18);
+    border:1px solid rgba(232,201,122,0.45);
+    color:var(--wheat);
+    padding:5px 16px;
+    border-radius:40px;
+    font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+    margin-bottom:22px;
+    animation: fadeUp .7s ease both;
+  }
+
+  .hero h1 {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight:700;
+    color:#fff;
+    line-height:1.13;
+    margin-bottom:18px;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  .hero h1 em { font-style:italic; color:var(--wheat); }
+
+  .hero-sub {
+    color:rgba(255,255,255,.72);
+    font-size:1rem; line-height:1.75; font-weight:300;
+    max-width:520px;
+    margin-bottom:34px;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-cta-row {
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .btn-gold {
+    display:inline-flex; align-items:center; gap:10px;
+    background: linear-gradient(135deg, var(--wheat) 0%, var(--wheat-dk) 100%);
+    color:#fff;
+    padding:16px 36px;
+    border-radius:50px;
+    font-size:.95rem; font-weight:600; text-decoration:none; letter-spacing:.02em;
+    box-shadow:0 8px 28px rgba(196,151,58,0.38);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-gold:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(196,151,58,.5); }
+
+  .secure-note {
+    color:rgba(255,255,255,.5);
+    font-size:.8rem;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* Book mockup */
+  .book-wrap { animation: fadeLeft 1s .15s ease both; position:relative; }
+
+  .book {
+    background: linear-gradient(155deg, #4a7a4e 0%, var(--green-dk) 100%);
+    border-radius: 10px 4px 4px 10px;
+    padding: 36px 28px;
+    aspect-ratio: 3/4.2;
+    display:flex; flex-direction:column; justify-content:space-between;
+    position:relative; overflow:hidden;
+    box-shadow: -18px 22px 55px rgba(0,0,0,.45), 3px 3px 0 rgba(0,0,0,.3);
+  }
+
+  .book::before {
+    content:'';
+    position:absolute; inset:0;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.015) 0px,
+      rgba(255,255,255,.015) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  .book-circle {
+    position:absolute;
+    border-radius:50%;
+  }
+  .book-circle-1 { width:180px; height:180px; top:-60px; right:-60px; background:rgba(232,201,122,.12); }
+  .book-circle-2 { width:120px; height:120px; bottom:-30px; left:-30px; background:rgba(255,255,255,.06); }
+
+  .book-eyebrow {
+    font-size:9px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--wheat); font-weight:600; z-index:1;
+  }
+
+  .book-icons {
+    display:flex; gap:10px; z-index:1;
+    font-size:2rem;
+  }
+
+  .book-title {
+    font-family:'Playfair Display', serif;
+    font-size:1.5rem; font-weight:700;
+    color:#fff; line-height:1.25;
+    z-index:1;
+  }
+  .book-title em { font-style:italic; color:var(--wheat); }
+
+  .book-sub-title {
+    font-size:.72rem; color:rgba(255,255,255,.55); z-index:1; font-weight:400;
+  }
+
+  .book-spine {
+    position:absolute; right:-12px; top:4px; bottom:4px;
+    width:16px;
+    background:linear-gradient(to right, #ddd5c5, #f0e8da);
+    border-radius:0 4px 4px 0;
+    box-shadow:2px 2px 8px rgba(0,0,0,.2);
+  }
+
+  .price-bubble {
+    position:absolute;
+    bottom:-20px; left:-20px;
+    width:80px; height:80px;
+    background: linear-gradient(135deg, var(--wheat), var(--wheat-dk));
+    border-radius:50%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(196,151,58,.4);
+    z-index:10;
+  }
+  .price-bubble span:first-child { font-size:.65rem; color:rgba(255,255,255,.8); font-weight:600; letter-spacing:.04em; }
+  .price-bubble span:last-child { font-size:1.1rem; font-weight:700; color:#fff; line-height:1; }
+
+  /* ── PAIN / HOOK BAND ── */
+  .hook-band {
+    background:var(--sand);
+    padding:50px 40px;
+    border-top:3px solid rgba(90,138,94,.15);
+    border-bottom:3px solid rgba(90,138,94,.15);
+  }
+
+  .hook-inner {
+    max-width:900px; margin:0 auto; text-align:center;
+  }
+
+  .hook-inner h2 {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(1.6rem,3vw,2.4rem);
+    font-weight:700; color:var(--charcoal);
+    margin-bottom:14px;
+  }
+
+  .hook-inner h2 em { font-style:italic; color:var(--green); }
+
+  .hook-inner p {
+    color:var(--gray); font-size:.97rem; line-height:1.75; font-weight:300;
+    max-width:680px; margin:0 auto 28px;
+  }
+
+  .symptoms-grid {
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+  }
+
+  .symptom-tag {
+    background:#fff;
+    border:1.5px solid rgba(192,57,43,.2);
+    color:var(--red-soft);
+    padding:6px 16px;
+    border-radius:40px;
+    font-size:.82rem; font-weight:600;
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .section { padding:90px 40px; }
+
+  .sec-label {
+    font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-weight:600;
+    color:var(--green); display:flex; align-items:center; gap:10px; margin-bottom:10px;
+  }
+  .sec-label::before { content:''; width:22px; height:2px; background:var(--green); border-radius:2px; }
+
+  .sec-title {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(1.8rem,3.5vw,2.8rem);
+    font-weight:700; line-height:1.2;
+    margin-bottom:12px;
+  }
+  .sec-title em { font-style:italic; color:var(--green-dk); }
+
+  .sec-desc { color:var(--gray); font-size:.95rem; line-height:1.75; font-weight:300; max-width:520px; }
+
+  /* Content cards */
+  .content-grid {
+    max-width:1140px; margin:0 auto;
+    display:grid; grid-template-columns:480px 1fr; gap:70px; align-items:start;
+  }
+
+  .content-cards { display:grid; gap:14px; }
+
+  .card {
+    background:#fff;
+    border:1.5px solid rgba(90,138,94,.12);
+    border-radius:16px;
+    padding:22px 26px;
+    display:flex; gap:16px; align-items:flex-start;
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 35px rgba(90,138,94,.1);
+    border-color:var(--green-lt);
+  }
+
+  .card-icon {
+    font-size:1.6rem;
+    width:46px; height:46px;
+    background:linear-gradient(135deg, rgba(90,138,94,.15), rgba(90,138,94,.05));
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  .card h3 { font-size:.93rem; font-weight:600; margin-bottom:5px; }
+  .card p  { font-size:.83rem; color:var(--gray); line-height:1.6; font-weight:300; }
+
+  /* BONUS strip */
+  .bonus-strip {
+    background: linear-gradient(135deg, var(--green-dk), #2d5230);
+    border-radius:16px;
+    padding:24px 28px;
+    display:flex; align-items:center; gap:18px;
+    margin-top:8px;
+    border:2px dashed rgba(232,201,122,.4);
+  }
+  .bonus-badge {
+    background:var(--wheat);
+    color:#fff;
+    font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:4px 12px; border-radius:6px;
+    flex-shrink:0;
+  }
+  .bonus-text h4 { color:#fff; font-size:.9rem; font-weight:600; margin-bottom:3px; }
+  .bonus-text p  { color:rgba(255,255,255,.6); font-size:.8rem; font-weight:300; }
+
+  /* ── WHY SECTION ── */
+  .why-section {
+    background: var(--green-dk);
+    position:relative; overflow:hidden;
+  }
+
+  .why-section::before {
+    content:'';
+    position:absolute; top:-150px; right:-150px;
+    width:500px; height:500px;
+    background:rgba(232,201,122,.06);
+    border-radius:50%;
+  }
+
+  .why-inner {
+    max-width:1140px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+
+  .why-inner .sec-label { color:var(--wheat); }
+  .why-inner .sec-label::before { background:var(--wheat); }
+  .why-inner .sec-title { color:#fff; }
+  .why-inner .sec-desc { color:rgba(255,255,255,.65); }
+
+  .reasons { display:flex; flex-direction:column; }
+
+  .reason {
+    display:flex; gap:18px; align-items:flex-start;
+    padding:22px 0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .reason:last-child { border-bottom:none; }
+
+  .reason-num {
+    font-family:'Playfair Display', serif;
+    font-size:2.2rem; color:rgba(232,201,122,.3); line-height:1; min-width:44px; font-weight:700;
+  }
+
+  .reason-body h4 { color:#fff; font-size:.93rem; font-weight:600; margin-bottom:5px; }
+  .reason-body p  { color:rgba(255,255,255,.55); font-size:.83rem; line-height:1.65; font-weight:300; }
+
+  /* ── HARINAS ── */
+  .harinas-section { background:var(--sand); }
+
+  .harinas-inner { max-width:1140px; margin:0 auto; }
+
+  .harinas-cols {
+    margin-top:50px;
+    display:grid; grid-template-columns:1fr 1fr; gap:30px;
+  }
+
+  .harina-col {
+    background:#fff; border-radius:20px; overflow:hidden;
+    border:1.5px solid rgba(90,138,94,.1);
+  }
+
+  .harina-header {
+    padding:16px 24px;
+    font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  .harina-header.bad  { background:rgba(192,57,43,.08); color:var(--red-soft); }
+  .harina-header.good { background:rgba(90,138,94,.1);  color:var(--green-dk); }
+
+  .harina-list { padding:18px 24px; display:flex; flex-direction:column; gap:10px; }
+
+  .harina-item {
+    display:flex; align-items:center; gap:10px;
+    font-size:.88rem; color:var(--charcoal); font-weight:400;
+  }
+
+  .dot {
+    width:8px; height:8px; border-radius:50%; flex-shrink:0;
+  }
+  .dot-red   { background:var(--red-soft); }
+  .dot-green { background:var(--green); }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    text-align:center;
+    background:var(--cream);
+    position:relative; overflow:hidden;
+  }
+
+  .cta-section::before {
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 50% 60% at 50% 50%, rgba(90,138,94,.07) 0%, transparent 70%);
+  }
+
+  .cta-inner { max-width:640px; margin:0 auto; position:relative; z-index:1; }
+
+  .price-display {
+    font-family:'Playfair Display', serif;
+    font-size:3.8rem; font-weight:700; color:var(--green-dk);
+    display:block; margin:18px 0 6px;
+  }
+  .price-sub { font-size:.8rem; color:var(--gray); margin-bottom:28px; }
+
+  .guarantee-row {
+    display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:22px;
+  }
+
+  .guarantee-chip {
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(90,138,94,.08);
+    border:1px solid rgba(90,138,94,.2);
+    color:var(--green-dk);
+    padding:8px 18px; border-radius:40px; font-size:.8rem; font-weight:500;
+  }
+
+  footer {
+    background:var(--charcoal);
+    text-align:center;
+    padding:28px 40px;
+    color:rgba(255,255,255,.3);
+    font-size:.76rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity:0; transform:translateX(28px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  .reveal {
+    opacity:0; transform:translateY(28px);
+    transition:opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:940px) {
+    .hero-inner, .content-grid, .why-inner, .harinas-cols { grid-template-columns:1fr; gap:36px; }
+    .book-wrap { display:none; }
+    .section { padding:60px 24px; }
+    .why-section.section { padding:60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-deco hero-deco-3"></div>
+
+  <div class="hero-inner">
+    <!-- Text -->
+    <div>
+      <div class="pill">🌾 Guía práctica · Nutrición sin sufrimiento</div>
+
+      <h1>
+        Come <em>pan, pizza y pasta</em><br>
+        sin inflamación,<br>
+        pesadez ni culpa
+      </h1>
+
+      <p class="hero-sub">
+        Descubre cómo sustituir las harinas que te inflaman por alternativas deliciosas que tu cuerpo sí tolera. Sin dietas restrictivas, sin renunciar a lo que te gusta.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="https://pay.hotmart.com/Y105081079O?off=9umqszuf&hotfeature=51" class="btn-gold" target="_blank">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          Quiero mi guía — $10.99
+        </a>
+        <span class="secure-note">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Pago seguro · Acceso inmediato
+        </span>
+      </div>
+    </div>
+
+    <!-- Book mockup -->
+    <div class="book-wrap">
+      <div class="book">
+        <div class="book-circle book-circle-1"></div>
+        <div class="book-circle book-circle-2"></div>
+
+        <div class="book-eyebrow">✦ Guía Práctica</div>
+
+        <div class="book-icons">🍕 🍞 🍝</div>
+
+        <div>
+          <div class="book-title">Come <em>Pan, Pizza<br>y Pasta</em><br>sin Inflamación</div>
+        </div>
+
+        <div class="book-sub-title">Harinas saludables · Recetas · Plan semanal</div>
+        <div class="book-spine"></div>
+      </div>
+      <div class="price-bubble">
+        <span>solo</span>
+        <span>$10.99</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PAIN HOOK ══ -->
+<div class="hook-band">
+  <div class="hook-inner reveal">
+    <h2>¿Tu cuerpo te avisa cada vez que comes <em>harinas</em>?</h2>
+    <p>
+      Inflamación, pesadez, colon irritado, fatiga después de comer… muchas personas creen que tienen que eliminar el pan y la pasta para siempre. <strong>La verdad es que el problema no es el trigo en sí — es el tipo de harina.</strong>
+    </p>
+    <div class="symptoms-grid">
+      <span class="symptom-tag">❌ Abdomen hinchado</span>
+      <span class="symptom-tag">❌ Pesadez post-comida</span>
+      <span class="symptom-tag">❌ Colon irritable</span>
+      <span class="symptom-tag">❌ Fatiga después de comer</span>
+      <span class="symptom-tag">❌ Inflamación crónica</span>
+      <span class="symptom-tag">❌ Subida de peso</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTENTS ══ -->
+<section class="section">
+  <div class="content-grid">
+    <div class="reveal">
+      <div class="sec-label">Tu guía incluye</div>
+      <h2 class="sec-title">Todo lo que necesitas para <em>comer rico sin sufrir</em></h2>
+      <p class="sec-desc">Una guía práctica, clara y lista para aplicar desde hoy. Sin tecnicismos. Sin dietas imposibles.</p>
+    </div>
+
+    <div>
+      <div class="content-cards">
+        <div class="card reveal">
+          <div class="card-icon">📋</div>
+          <div>
+            <h3>Lista completa de harinas permitidas</h3>
+            <p>Sabe exactamente cuáles harinas infla­man y cuáles son tus nuevas aliadas: arroz, almendra, avena sin gluten, yuca y más.</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🍕</div>
+          <div>
+            <h3>Recetas con harinas alternativas</h3>
+            <p>Pan, pizza y pasta — pero con ingredientes que tu cuerpo sí acepta. Delicioso y sin culpa.</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🗓️</div>
+          <div>
+            <h3>Plan de alimentación semanal</h3>
+            <p>Menú diario listo para seguir: sin adivi­nar qué comer, sin improvisar en el mercado.</p>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🔄</div>
+          <div>
+            <h3>Tabla de sustituciones generales</h3>
+            <p>Aprende a sustituir cualquier harina refinada en tus recetas favoritas con las porciones exactas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonuses -->
+      <div class="bonus-strip reveal" style="margin-top:14px;">
+        <div class="bonus-badge">Bono 1</div>
+        <div class="bonus-text">
+          <h4>Lista del súper lista para llevar</h4>
+          <p>Qué comprar, qué evitar. Sin perder tiempo leyendo etiquetas en el pasillo.</p>
+        </div>
+      </div>
+      <div class="bonus-strip reveal" style="margin-top:10px;">
+        <div class="bonus-badge">Bono 2</div>
+        <div class="bonus-text">
+          <h4>Tabla de porciones para las recetas</h4>
+          <p>Las cantidades exactas al sustituir harinas para que tus preparaciones queden perfectas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HARINAS ══ -->
+<section class="section harinas-section">
+  <div class="harinas-inner">
+    <div class="reveal" style="text-align:center; max-width:620px; margin:0 auto;">
+      <div class="sec-label" style="justify-content:center;">El cambio que transforma</div>
+      <h2 class="sec-title" style="text-align:center;">De harinas que <em>inflaman</em><br>a harinas que <em>sanan</em></h2>
+      <p class="sec-desc" style="margin:0 auto; text-align:center;">No se trata de privarte — se trata de elegir diferente.</p>
+    </div>
+
+    <div class="harinas-cols" style="margin-top:40px;">
+      <div class="harina-col reveal">
+        <div class="harina-header bad">❌ Harinas que inflaman</div>
+        <div class="harina-list">
+          <div class="harina-item"><div class="dot dot-red"></div>Harina de trigo refinada</div>
+          <div class="harina-item"><div class="dot dot-red"></div>Pan blanco industrial</div>
+          <div class="harina-item"><div class="dot dot-red"></div>Pasta de sémola convencional</div>
+          <div class="harina-item"><div class="dot dot-red"></div>Pizza base con gluten refinado</div>
+          <div class="harina-item"><div class="dot dot-red"></div>Harinas con conservantes / aditivos</div>
+        </div>
+      </div>
+
+      <div class="harina-col reveal">
+        <div class="harina-header good">✅ Alternativas que aprenderás a usar</div>
+        <div class="harina-list">
+          <div class="harina-item"><div class="dot dot-green"></div>Harina de arroz integral</div>
+          <div class="harina-item"><div class="dot dot-green"></div>Harina de almendra</div>
+          <div class="harina-item"><div class="dot dot-green"></div>Avena certificada sin gluten</div>
+          <div class="harina-item"><div class="dot dot-green"></div>Harina de yuca / tapioca</div>
+          <div class="harina-item"><div class="dot dot-green"></div>Harina de garbanzo · coco · quinoa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY BUY ══ -->
+<section class="section why-section">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="sec-label">Por qué vale cada peso</div>
+      <h2 class="sec-title">Razones para decirle <em>sí</em> a tu bienestar hoy</h2>
+      <p class="sec-desc">Esta guía fue creada para personas reales con vidas ocupadas. No necesitas ser chef, nutricionista ni tener horas libres.</p>
+    </div>
+
+    <div class="reasons reveal">
+      <div class="reason">
+        <span class="reason-num">01</span>
+        <div class="reason-body">
+          <h4>Sin dietas extremas ni eliminaciones drásticas</h4>
+          <p>No se trata de sufrir — se trata de sustituir inteligentemente y seguir disfrutando lo que amas.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <span class="reason-num">02</span>
+        <div class="reason-body">
+          <h4>Aplicas todo desde el primer día</h4>
+          <p>La lista del súper y la tabla de sustituciones están listas para usar en tu próxima compra.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <span class="reason-num">03</span>
+        <div class="reason-body">
+          <h4>Una inversión menor que una consulta nutricional</h4>
+          <p>Por $10.99 tienes todo el conocimiento concentrado, sin citas costosas ni recetas complicadas.</p>
+        </div>
+      </div>
+      <div class="reason">
+        <span class="reason-num">04</span>
+        <div class="reason-body">
+          <h4>Garantía total de 7 días, sin preguntas</h4>
+          <p>Si no te satisface por cualquier razón, Hotmart te devuelve el 100% de tu dinero automáticamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<section class="section cta-section">
+  <div class="cta-inner reveal">
+    <div class="sec-label" style="justify-content:center;">Empieza hoy mismo</div>
+    <h2 class="sec-title">Tu cuerpo está esperando este <em>cambio</em></h2>
+    <p class="sec-desc" style="margin:10px auto 0; text-align:center;">
+      Deja de adivinar qué comer. Deja de sufrir después de cada comida. Tienes todo lo que necesitas en una guía práctica y accesible.
+    </p>
+    <span class="price-display">$10.99 USD</span>
+    <p class="price-sub">Pago único · Acceso inmediato · Tuyo para siempre</p>
+
+    <a href="https://pay.hotmart.com/Y105081079O?off=9umqszuf&hotfeature=51" class="btn-gold" target="_blank" style="font-size:1rem; padding:18px 46px; display:inline-flex;">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      ¡Quiero mi guía ahora!
+    </a>
+
+    <div class="guarantee-row">
+      <span class="guarantee-chip">🔒 Pago 100% seguro</span>
+      <span class="guarantee-chip">✅ Garantía 7 días</span>
+      <span class="guarantee-chip">📲 Acceso inmediato</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 · Come Pan, Pizza y Pasta sin Inflamación · Todos los derechos reservados · Procesado de forma segura por <strong style="color:rgba(255,255,255,.5)">Hotmart</strong></p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
